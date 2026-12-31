@@ -8,6 +8,12 @@
 # Wait for the EMQX dashboard to become available
 bashio::net.wait_for 18081
 
+# NGINX doesn't start if it has to listen on IPv6 while the kernel lacks it
+if ! bashio::fs.file_exists '/proc/net/if_inet6'; then
+    find /etc/nginx/servers -type f -name '*.conf' \
+        -exec sed -i '/listen \[::\]/d' {} +
+fi
+
 bashio::log.info 'Starting NGINX...'
 
 exec nginx
