@@ -1,7 +1,7 @@
 """Tests for EMQX."""
 
 from pytest_homeassistant_app import App
-from pytest_homeassistant_app.basics import *  # noqa: F403
+from pytest_homeassistant_app.basics import *
 
 
 async def test_ingress_port_is_private(shared_app: App) -> None:

@@ -84,7 +84,7 @@ resolve_node_cookie() {
 # The role EMQX 5 assumed is written out once the node is up.
 #
 # https://github.com/hassio-addons/app-emqx/issues/177
-repair_dashboard_roles_expr=$(cat <<'EOF'
+repair_dashboard_roles_expr=$(cat << 'EOF'
     case mria:transaction(emqx_dashboard_shard, fun() ->
         Missing = {emqx_admin, '_', '_', '_', undefined, '_'},
         [begin
