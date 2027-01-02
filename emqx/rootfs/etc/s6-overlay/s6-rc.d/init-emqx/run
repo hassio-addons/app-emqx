@@ -5,6 +5,6 @@
 # Configures EMQX
 # ==============================================================================
 mkdir -p \
-  /data/emqx/data \
-  /data/emqx/etc \
-  /data/emqx/plugins
+    /data/emqx/data \
+    /data/emqx/etc \
+    /data/emqx/plugins
